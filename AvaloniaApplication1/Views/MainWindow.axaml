@@ -1,0 +1,112 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaApplication1.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="700"
+        x:Class="AvaloniaApplication1.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Pacman - Avalonia"
+        Background="Black">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel>
+        <!-- Panel de información superior -->
+        <Border DockPanel.Dock="Top" Background="#1a1a2e" Padding="10">
+            <Grid ColumnDefinitions="*,*,*">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left">
+                    <TextBlock Text="SCORE: " Foreground="White" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Game.Score}" Foreground="Yellow" FontSize="18" FontWeight="Bold"/>
+                </StackPanel>
+                
+                <TextBlock Grid.Column="1" Text="PACMAN" Foreground="Yellow" FontSize="24" 
+                           FontWeight="Bold" HorizontalAlignment="Center"/>
+                
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="LIVES: " Foreground="White" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Game.Lives}" Foreground="Yellow" FontSize="18" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Tablero del juego -->
+        <Border DockPanel.Dock="Top" Background="Black" Padding="20" HorizontalAlignment="Center">
+            <Grid Width="{Binding Game.BoardWidth}" Height="{Binding Game.BoardHeight}">
+                <!-- Celdas del tablero usando UniformGrid -->
+                <ItemsControl ItemsSource="{Binding Game.Cells}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="22" Columns="21"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:CellViewModel">
+                            <Grid Width="24" Height="24" Background="{Binding BackgroundColor}">
+                                <!-- Punto normal -->
+                                <Ellipse Width="6" Height="6" Fill="#FFB897"
+                                         IsVisible="{Binding HasDot}"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                
+                                <!-- Power Pellet -->
+                                <Ellipse Width="14" Height="14" Fill="#FFB897"
+                                         IsVisible="{Binding HasPowerPellet}"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                
+                <!-- Fantasmas con posicionamiento absoluto -->
+                <ItemsControl ItemsSource="{Binding Game.Ghosts}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <Canvas/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:GhostViewModel">
+                            <Grid Width="24" Height="24">
+                                <Grid.RenderTransform>
+                                    <TranslateTransform X="{Binding X}" Y="{Binding Y}"/>
+                                </Grid.RenderTransform>
+                                <!-- Cuerpo del fantasma -->
+                                <Path Fill="{Binding Color}">
+                                    <Path.Data>
+                                        <PathGeometry>
+                                            <PathFigure StartPoint="2,20" IsClosed="True">
+                                                <LineSegment Point="2,10"/>
+                                                <ArcSegment Point="22,10" Size="10,10" SweepDirection="Clockwise"/>
+                                                <LineSegment Point="22,20"/>
+                                                <ArcSegment Point="18,16" Size="2,4" SweepDirection="Clockwise"/>
+                                                <ArcSegment Point="14,20" Size="2,4" SweepDirection="CounterClockwise"/>
+                                                <ArcSegment Point="10,16" Size="2,4" SweepDirection="Clockwise"/>
+                                                <ArcSegment Point="6,20" Size="2,4" SweepDirection="CounterClockwise"/>
+                                                <ArcSegment Point="2,16" Size="2,4" SweepDirection="Clockwise"/>
+                                            </PathFigure>
+                                        </PathGeometry>
+                                    </Path.Data>
+                                </Path>
+                                <!-- Ojos del fantasma -->
+                                <Ellipse Width="6" Height="7" Fill="White" 
+                                         Margin="5,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                <Ellipse Width="6" Height="7" Fill="White"
+                                         Margin="13,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                <!-- Pupilas -->
+                                <Ellipse Width="3" Height="4" Fill="DarkBlue"
+                                         Margin="7,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                <Ellipse Width="3" Height="4" Fill="DarkBlue"
+                                         Margin="15,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Border>
+        
+       </DockPanel>
+
+</Window>
