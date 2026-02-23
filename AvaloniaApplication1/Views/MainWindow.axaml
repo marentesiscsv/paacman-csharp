@@ -20,96 +20,116 @@
     <Grid>
         <!-- ============== PANTALLA DE INICIO ============== -->
         <Grid IsVisible="{Binding IsInMenu}">
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15" Width="400">
-                
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="420" Margin="0,20">
+
                 <!-- Título -->
                 <TextBlock Text="PAC-MAN" 
-                           Foreground="Yellow" FontSize="60" FontWeight="Bold"
-                           HorizontalAlignment="Center" Margin="0,0,0,5"/>
-                
-                <!-- Subtítulo -->
+                           Foreground="Yellow" FontSize="56" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,0,0,2"/>
                 <TextBlock Text="C# / Avalonia Edition" 
-                           Foreground="#FFB852" FontSize="16"
-                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                           Foreground="#FFB852" FontSize="14"
+                           HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
                 <!-- Pacman decorativo -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,0,0,10">
-                    <Ellipse Width="12" Height="12" Fill="#FFB897"/>
-                    <Ellipse Width="12" Height="12" Fill="#FFB897"/>
-                    <Ellipse Width="12" Height="12" Fill="#FFB897"/>
-                    <Ellipse Width="20" Height="20" Fill="Yellow"/>
-                    <Ellipse Width="12" Height="12" Fill="#FFB897"/>
-                    <Ellipse Width="12" Height="12" Fill="#FFB897"/>
-                    <Ellipse Width="12" Height="12" Fill="#FFB897"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,0,0,8">
+                    <Ellipse Width="10" Height="10" Fill="#FFB897"/>
+                    <Ellipse Width="10" Height="10" Fill="#FFB897"/>
+                    <Ellipse Width="10" Height="10" Fill="#FFB897"/>
+                    <Ellipse Width="18" Height="18" Fill="Yellow"/>
+                    <Ellipse Width="10" Height="10" Fill="#FFB897"/>
+                    <Ellipse Width="10" Height="10" Fill="#FFB897"/>
+                    <Ellipse Width="10" Height="10" Fill="#FFB897"/>
                 </StackPanel>
-                
+
+                <!-- Selector de niveles -->
+                <Border Background="#1a1a2e" CornerRadius="10" Padding="12" BorderBrush="#333366" BorderThickness="2">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="SELECCIONA NIVEL" 
+                                   Foreground="Yellow" FontSize="18" FontWeight="Bold"
+                                   HorizontalAlignment="Center"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                            <Button Content="1 - CLÁSICO"
+                                    Command="{Binding SelectLevelCommand}" CommandParameter="1"
+                                    FontSize="13" FontWeight="Bold" Padding="15,8" CornerRadius="8"
+                                    Background="Yellow" Foreground="Black"/>
+                            <Button Content="2 - LABERINTO"
+                                    Command="{Binding SelectLevelCommand}" CommandParameter="2"
+                                    FontSize="13" FontWeight="Bold" Padding="15,8" CornerRadius="8"
+                                    Background="Gray" Foreground="Black"/>
+                            <Button Content="3 - FORTALEZA"
+                                    Command="{Binding SelectLevelCommand}" CommandParameter="3"
+                                    FontSize="13" FontWeight="Bold" Padding="15,8" CornerRadius="8"
+                                    Background="Gray" Foreground="Black"/>
+                        </StackPanel>
+                        
+                        <TextBlock Text="{Binding SelectedLevel, StringFormat='Nivel seleccionado: {0}'}" 
+                                   Foreground="#AAA" FontSize="12"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
                 <!-- Botón iniciar -->
                 <Button Content="🎮  INICIAR JUEGO" 
                         Command="{Binding StartGameCommand}"
                         HorizontalAlignment="Center"
-                        FontSize="22" FontWeight="Bold"
-                        Padding="40,12"
+                        FontSize="20" FontWeight="Bold"
+                        Padding="35,10"
                         Background="#FFB800" Foreground="Black"
                         CornerRadius="10"
-                        Margin="0,10,0,25"/>
+                        Margin="0,5,0,10"/>
 
                 <!-- Scoreboard -->
-                <Border Background="#1a1a2e" CornerRadius="10" Padding="15" BorderBrush="#333366" BorderThickness="2">
-                    <StackPanel Spacing="8">
+                <Border Background="#1a1a2e" CornerRadius="10" Padding="12" BorderBrush="#333366" BorderThickness="2">
+                    <StackPanel Spacing="6">
                         <TextBlock Text="🏆 HIGH SCORES" 
-                                   Foreground="Yellow" FontSize="20" FontWeight="Bold"
-                                   HorizontalAlignment="Center" Margin="0,0,0,5"/>
-                        
-                        <!-- Encabezados -->
-                        <Grid ColumnDefinitions="40,*,120" Margin="0,0,0,3">
-                            <TextBlock Grid.Column="0" Text="#" Foreground="#888" FontSize="13" FontWeight="Bold"/>
-                            <TextBlock Grid.Column="1" Text="PUNTOS" Foreground="#888" FontSize="13" FontWeight="Bold"/>
-                            <TextBlock Grid.Column="2" Text="FECHA" Foreground="#888" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                   Foreground="Yellow" FontSize="18" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,3"/>
+                        <Grid ColumnDefinitions="40,*,120" Margin="0,0,0,2">
+                            <TextBlock Grid.Column="0" Text="#" Foreground="#888" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="1" Text="PUNTOS" Foreground="#888" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="2" Text="FECHA" Foreground="#888" FontSize="12" FontWeight="Bold" HorizontalAlignment="Right"/>
                         </Grid>
-                        
                         <Border Height="1" Background="#333366"/>
-                        
-                        <!-- Sin puntajes -->
                         <TextBlock Text="Aún no hay puntajes. ¡Juega!"
-                                   Foreground="#666" FontSize="14"
-                                   HorizontalAlignment="Center" Margin="0,10"
+                                   Foreground="#666" FontSize="13"
+                                   HorizontalAlignment="Center" Margin="0,8"
                                    IsVisible="{Binding !HighScores.Count}"/>
-                        
-                        <!-- Lista de puntajes -->
                         <ItemsControl ItemsSource="{Binding HighScores}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="m:ScoreEntry">
-                                    <Grid ColumnDefinitions="40,*,120" Margin="0,3">
-                                        <TextBlock Grid.Column="0" Text="●" Foreground="Yellow" FontSize="13"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding Score}" Foreground="White" FontSize="14" FontWeight="Bold"/>
-                                        <TextBlock Grid.Column="2" Text="{Binding Date}" Foreground="#888" FontSize="12" HorizontalAlignment="Right"/>
+                                    <Grid ColumnDefinitions="40,*,120" Margin="0,2">
+                                        <TextBlock Grid.Column="0" Text="●" Foreground="Yellow" FontSize="12"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Score}" Foreground="White" FontSize="13" FontWeight="Bold"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Date}" Foreground="#888" FontSize="11" HorizontalAlignment="Right"/>
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
                 </Border>
-                
-                <!-- Controles -->
+
                 <TextBlock Text="Controles: ← ↑ → ↓ o W A S D"
-                           Foreground="#555" FontSize="12"
-                           HorizontalAlignment="Center" Margin="0,15,0,0"/>
+                           Foreground="#555" FontSize="11"
+                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
             </StackPanel>
+            </ScrollViewer>
         </Grid>
 
         <!-- ============== PANTALLA DE JUEGO ============== -->
         <Grid IsVisible="{Binding !IsInMenu}" RowDefinitions="50,*">
-            <!-- Panel de información superior -->
+            <!-- HUD -->
             <Border Grid.Row="0" Background="#1a1a2e" Padding="5">
                 <Grid ColumnDefinitions="*,*,*">
                     <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left">
                         <TextBlock Text="SCORE: " Foreground="White" FontSize="14" FontWeight="Bold"/>
                         <TextBlock Text="{Binding Game.Score}" Foreground="Yellow" FontSize="14" FontWeight="Bold"/>
                     </StackPanel>
-                    
-                    <TextBlock Grid.Column="1" Text="PACMAN" Foreground="Yellow" FontSize="16" 
-                               FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Game.CurrentLevel, StringFormat='NIVEL {0}'}" Foreground="Yellow" FontSize="14" 
+                                   FontWeight="Bold" HorizontalAlignment="Center"/>
+                    </StackPanel>
                     <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
                         <TextBlock Text="LIVES: " Foreground="White" FontSize="14" FontWeight="Bold"/>
                         <TextBlock Text="{Binding Game.Lives}" Foreground="Yellow" FontSize="14" FontWeight="Bold"/>
@@ -119,13 +139,12 @@
 
             <!-- Zona del juego -->
             <Grid Grid.Row="1">
-                <!-- Tablero del juego -->
+                <!-- Tablero -->
                 <Grid Width="560" Height="620" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Top">
-                    <!-- Celdas del tablero -->
                     <ItemsControl ItemsSource="{Binding Game.Cells}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <UniformGrid Rows="31" Columns="28"/>
+                                <UniformGrid Rows="{Binding Game.BoardRows}" Columns="{Binding Game.BoardColumns}"/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -137,6 +156,16 @@
                                     <Ellipse Width="10" Height="10" Fill="#FFB897"
                                              IsVisible="{Binding HasPowerPellet}"
                                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <!-- Cherry -->
+                                    <Canvas IsVisible="{Binding HasCherry}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="16" Height="16">
+                                        <Ellipse Width="7" Height="7" Fill="#FF0033" Canvas.Left="1" Canvas.Top="7"/>
+                                        <Ellipse Width="7" Height="7" Fill="#FF0033" Canvas.Left="8" Canvas.Top="7"/>
+                                        <Ellipse Width="3" Height="3" Fill="#FF4466" Canvas.Left="2.5" Canvas.Top="8"/>
+                                        <Ellipse Width="3" Height="3" Fill="#FF4466" Canvas.Left="9.5" Canvas.Top="8"/>
+                                        <Path Stroke="#006600" StrokeThickness="1.5" Data="M 5,8 Q 6,2 10,1"/>
+                                        <Path Stroke="#006600" StrokeThickness="1.5" Data="M 11,8 Q 10,3 10,1"/>
+                                        <Ellipse Width="4" Height="3" Fill="#00AA00" Canvas.Left="9" Canvas.Top="0"/>
+                                    </Canvas>
                                 </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
@@ -159,11 +188,11 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="vm:GhostViewModel">
-                                <Grid Width="20" Height="20">
+                                <Grid Width="20" Height="20" IsVisible="{Binding IsVisible}">
                                     <Grid.RenderTransform>
                                         <TranslateTransform X="{Binding X}" Y="{Binding Y}"/>
                                     </Grid.RenderTransform>
-                                    <Path Fill="{Binding Color}">
+                                    <Path Fill="{Binding Color}" IsVisible="{Binding !IsEaten}">
                                         <Path.Data>
                                             <PathGeometry>
                                                 <PathFigure StartPoint="1.5,16.5" IsClosed="True">
@@ -179,19 +208,52 @@
                                             </PathGeometry>
                                         </Path.Data>
                                     </Path>
-                                    <Ellipse Width="5" Height="6" Fill="White" 
+                                    <Ellipse Width="5" Height="6" Fill="White" IsVisible="{Binding !IsVulnerable}"
                                              Margin="4,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                                    <Ellipse Width="5" Height="6" Fill="White"
+                                    <Ellipse Width="5" Height="6" Fill="White" IsVisible="{Binding !IsVulnerable}"
                                              Margin="11,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                                    <Ellipse Width="2.5" Height="3.5" Fill="DarkBlue"
+                                    <Ellipse Width="2.5" Height="3.5" Fill="DarkBlue" IsVisible="{Binding !IsVulnerable}"
                                              Margin="5.5,6.5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                                    <Ellipse Width="2.5" Height="3.5" Fill="DarkBlue"
+                                    <Ellipse Width="2.5" Height="3.5" Fill="DarkBlue" IsVisible="{Binding !IsVulnerable}"
                                              Margin="12.5,6.5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    <Ellipse Width="3" Height="3" Fill="#FFCCCC" IsVisible="{Binding IsVulnerable}"
+                                             Margin="5,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    <Ellipse Width="3" Height="3" Fill="#FFCCCC" IsVisible="{Binding IsVulnerable}"
+                                             Margin="12,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
                                 </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </Grid>
+
+                <!-- Overlay Level Complete -->
+                <Border IsVisible="{Binding Game.IsLevelComplete}" 
+                        Background="#CC000000" 
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15">
+                        <TextBlock Text="¡NIVEL COMPLETADO!" 
+                                   Foreground="#00FF00" FontSize="36" FontWeight="Bold" 
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Game.Score, StringFormat='Puntuación: {0}'}" 
+                                   Foreground="Yellow" FontSize="22" FontWeight="Bold"
+                                   HorizontalAlignment="Center"/>
+                        <Button Content="SIGUIENTE NIVEL ▶" 
+                                Command="{Binding Game.NextLevelCommand}"
+                                HorizontalAlignment="Center"
+                                FontSize="18" FontWeight="Bold"
+                                Padding="30,8"
+                                Background="#00CC00" Foreground="White"
+                                CornerRadius="8"
+                                Margin="0,5"/>
+                        <Button Content="MENÚ PRINCIPAL" 
+                                Command="{Binding Game.GoToMenuCommand}"
+                                HorizontalAlignment="Center"
+                                FontSize="14" FontWeight="Bold"
+                                Padding="25,6"
+                                Background="#555" Foreground="White"
+                                CornerRadius="8"/>
+                    </StackPanel>
+                </Border>
 
                 <!-- Overlay Game Over -->
                 <Border IsVisible="{Binding Game.IsGameOver}" 
@@ -215,8 +277,8 @@
                         <Button Content="MENÚ PRINCIPAL" 
                                 Command="{Binding Game.GoToMenuCommand}"
                                 HorizontalAlignment="Center"
-                                FontSize="16" FontWeight="Bold"
-                                Padding="25,8"
+                                FontSize="14" FontWeight="Bold"
+                                Padding="25,6"
                                 Background="#555" Foreground="White"
                                 CornerRadius="8"/>
                     </StackPanel>

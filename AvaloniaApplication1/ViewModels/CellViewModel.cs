@@ -16,6 +16,9 @@ public partial class CellViewModel : ViewModelBase
     [ObservableProperty]
     private bool _hasPowerPellet;
 
+    [ObservableProperty]
+    private bool _hasCherry;
+
     public int Row { get; }
     public int Column { get; }
 
@@ -26,6 +29,7 @@ public partial class CellViewModel : ViewModelBase
         CellType = cellType;
         HasDot = cellType == CellType.Dot;
         HasPowerPellet = cellType == CellType.PowerPellet;
+        HasCherry = cellType == CellType.Cherry;
     }
 
     public IBrush BackgroundColor => CellType switch

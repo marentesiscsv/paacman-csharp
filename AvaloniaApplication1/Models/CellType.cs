@@ -8,6 +8,7 @@ public enum CellType
     Dot,
     PowerPellet,
     GhostSpawn,
-    PacmanSpawn
+    PacmanSpawn,
+    Cherry
 }
 
